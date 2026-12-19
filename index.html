@@ -131,3 +131,4 @@ for(let i=0;i<N;i++){const u=(pSeed[i]+t*.32)%1;const x=4.2-u*2.05;const z=.9-u*
 cyan.position.x=-5+parX*2;warm.position.y=3-parY*1.5;controls.update();renderer.render(scene,camera);}animate();
 }catch(err){console.warn('WebGL fallback to preview image',err);}
 </script>
+<style>#gl3d{background:radial-gradient(ellipse at 50% 28%,#0b2a52 0%,#04142e 48%,#000415 100%)}@media(max-width:720px){.stage{width:165%;margin-left:-32.5%}.hint3d{right:34%}}.stageWrap{overflow:hidden}</style>
