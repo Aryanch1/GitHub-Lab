@@ -296,3 +296,4 @@ setInterval(()=>{if(RM||!miniVisible)return;const t=performance.now()/1000;docum
 }catch(err){console.warn('Immersive 3D fallback',err);}
 </script>
 <script>setTimeout(async()=>{if(document.querySelector('.camUI'))return;try{const html=await(await fetch(location.pathname+'?diag='+Date.now())).text();const parts=html.split('<script type="module">');const code=parts[parts.length-1].split('</'+'script>')[0];await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));}catch(e){const i=document.querySelector('.nodeInfo');if(i)i.innerHTML='<b>3D load error</b><br>'+String(e&&e.message||e);}},5000);</script>
+<script>(()=>{const free=()=>document.querySelectorAll('#gl3d,#gl3d2').forEach(c=>{try{c.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();}catch(e){}c.remove();});free();new MutationObserver(free).observe(document.getElementById('stage'),{childList:true});setTimeout(free,3000);})();</script>
