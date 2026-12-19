@@ -97,7 +97,7 @@ addEventListener('touchmove',e=>{const t=e.touches[0];if(t)spawn(t.clientX,t.cli
 <style>header{background:#000415!important}</style>
 </style>
 <style>#gl3d{position:absolute;inset:0;z-index:5;cursor:grab;touch-action:none}#gl3d:active{cursor:grabbing}.stage.webgl .label,.stage.webgl .tile,.stage.webgl .svg,.stage.webgl .glow,.stage.webgl .ring,.stage.webgl .beacon,.stage.webgl .shimmer{display:none}.hint3d{position:absolute;right:12px;bottom:12px;z-index:7;background:rgba(3,16,34,.88);border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;pointer-events:none}</style>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 try{
 const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
