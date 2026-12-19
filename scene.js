@@ -10,7 +10,7 @@ const st=document.createElement('style');
 st.textContent='#gl3d,#gl3d2,#gl3d3{display:none!important}#gl3d4{position:absolute;inset:0;z-index:6;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 25%,#0b2a52 0%,#04142e 55%,#000415 100%)}.camUI{position:absolute;left:12px;top:12px;z-index:9;display:flex;gap:6px;flex-wrap:wrap}.camUI button{background:rgba(4,18,38,.88);color:#eaf6ff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer}.camUI button:hover{background:#0e3a5f}.explode{position:absolute;left:12px;bottom:12px;z-index:9;background:rgba(4,18,38,.88);color:#eaf6ff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:7px 13px;font-weight:700;display:flex;gap:8px;align-items:center}.mini3d{width:100%;height:128px;display:block;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#0b2a52,#000415)}@media(max-width:720px){.stage{aspect-ratio:4/3.6!important}.camUI button{padding:5px 9px;font-size:12px}}';
 document.head.appendChild(st);
 stage.classList.add('webgl');stage.appendChild(renderer.domElement);
-let info=document.querySelector('.nodeInfo');
+let info=document.querySelector('.nodeInfo');setInterval(function(){document.querySelectorAll('.nodeInfo').forEach(function(el,i){if(i>0)el.remove();});},1200);
 if(!info){info=document.createElement('div');info.className='nodeInfo';stage.appendChild(info);}
 info.innerHTML='<b>Smart Irrigation — immersive 3D GitDiagram</b><br>Drag to orbit all sides. Scroll to zoom. Double-click a node to focus. Hover or tap nodes for explicit info. Use Front, Top, Side, Orbit, Tour and the Exploded slider.';
 const ui=document.createElement('div');ui.className='camUI';
@@ -124,16 +124,16 @@ const drone=new THREE.Group();scene.add(drone);box(0.55,0.16,0.4,M(0x111827,0.4,
 [[-0.42,-0.32],[0.42,-0.32],[-0.42,0.32],[0.42,0.32]].forEach(function(p){const r=cyl(0.3,0.3,0.03,new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:0.55}),p[0],0.14,p[1],drone);rotors.push(r);});
 label('Drone',0,0.75,0,0.7,'#67e8f9',drone);reg(drone,'Drone survey','Drone flies a survey path over the field.');
 const sat=new THREE.Group();scene.add(sat);box(0.85,0.5,0.5,M(0xe2e8f0,0.35,0.7),0,0,0,sat);box(1.7,0.06,0.55,M(0x1d4ed8,0.3,0.55,0x1e40af,0.7),-1.25,0,0,sat);box(1.7,0.06,0.55,M(0x1d4ed8,0.3,0.55,0x1e40af,0.7),1.25,0,0,sat);
-const beam=new THREE.Mesh(new THREE.ConeGeometry(1.5,7,26,1,true),new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:0.1,side:THREE.DoubleSide}));beam.position.y=-3.6;sat.add(beam);
+const beam=new THREE.Mesh(new THREE.ConeGeometry(0.9,5.5,26,1,true),new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:0.1,side:THREE.DoubleSide}));beam.position.y=-2.9;sat.add(beam);
 label('Satellite',0,1,0,0.75,'#93c5fd',sat);reg(sat,'Satellite beam','Satellite link supports remote monitoring.');
 const links=[];
 function link(a,b,color){const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(a[0],a[1],a[2]),new THREE.Vector3((a[0]+b[0])/2,Math.max(a[1],b[1])+1.35,(a[2]+b[2])/2),new THREE.Vector3(b[0],b[1],b[2]));const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(48));scene.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:color||0x67e8f9,transparent:true,opacity:0.85})));for(let i=0;i<3;i++){const dot=sph(0.09,new THREE.MeshBasicMaterial({color:color||0xa5f3fc}),a[0],a[1],a[2]);dot.castShadow=false;links.push({curve:curve,dot:dot,off:i/3});}}
 link([-6.2,1.6,1.4],[-4.15,4.7,-2.6]);link([-4.15,4.5,-2.6],[-2.75,1.8,-1.9]);link([-2.75,1.5,-1.9],[-0.55,3.6,-2.5]);link([-0.55,3.4,-2.5],[0.85,1.6,-0.7]);link([0.85,1.6,-0.7],[2.65,1.9,-0.7],0xfbbf24);link([2.65,1.9,-0.7],[3.95,1.7,1.55],0xfbbf24);link([-0.55,4.1,-2.5],[6.45,4.4,-2.2],0xa78bfa);link([6.45,3.6,-2.2],[7.45,2.1,-2.45],0x4ade80);link([6.45,3.6,-2.2],[5.35,1.5,3.6],0xfde68a);link([3.95,0.8,1.55],[-4.6,0.8,1.2],0x38bdf8);
 let camAnim=null,tour=false;
 function flyTo(pos,target,dur){camAnim={t0:performance.now(),dur:dur||1600,fromP:camera.position.clone(),toP:new THREE.Vector3(pos[0],pos[1],pos[2]),fromT:controls.target.clone(),toT:new THREE.Vector3(target[0],target[1],target[2])};}
-const views={Front:[0,5.5,19],Top:[0,21,7],Side:[19,6,0],Orbit:[11,8,14]};
+const views={Front:[0,5.5,19],Top:[0,21,7],Side:[19,6,0],Orbit:[12.5,9,16.5]};
 ui.addEventListener('click',function(e){const v=e.target.dataset&&e.target.dataset.view;if(!v)return;controls.autoRotate=false;
-if(v==='Tour'){tour=true;flyTo([0,5.5,19],[0,1.2,0],2200);setTimeout(function(){if(tour)flyTo([-15,9,13],[0,1.2,0],2200);},2400);setTimeout(function(){if(tour)flyTo([15,9,-11],[0,1.2,0],2200);},4800);setTimeout(function(){if(tour){tour=false;flyTo([11,8,14],[0,1.2,0],2200);}},7200);}
+if(v==='Tour'){tour=true;flyTo([0,5.5,19],[0,1.2,0],2200);setTimeout(function(){if(tour)flyTo([-15,9,13],[0,1.2,0],2200);},2400);setTimeout(function(){if(tour)flyTo([15,9,-11],[0,1.2,0],2200);},4800);setTimeout(function(){if(tour){tour=false;flyTo([12.5,9,16.5],[0,1.2,0],2200);}},7200);}
 else{tour=false;if(v==='Orbit')controls.autoRotate=!RM;flyTo(views[v],[0,1.2,0],1600);}});
 ex.querySelector('input').addEventListener('input',function(e){const k=e.target.value/100;explodables.forEach(function(g){g.position.copy(g.userData.base).addScaledVector(g.userData.dir,k*2.4);});});
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -143,7 +143,7 @@ renderer.domElement.addEventListener('click',function(e){pick(e,false);});
 renderer.domElement.addEventListener('dblclick',function(e){pick(e,true);});
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
-if(!RM){flyTo([11,8,14],[0,1.2,0],2600);}else{camera.position.set(11,8,14);}
+if(!RM){flyTo([12.5,9,16.5],[0,1.2,0],2600);}else{camera.position.set(11,8,14);}
 let visible=true;new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(stage);
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);if(!visible)return;const t=clock.getElapsedTime();
